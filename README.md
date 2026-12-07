@@ -1,45 +1,19 @@
 # EuroStress
 
-**European market regimes, volatility forecasting and validation of one-day VaR and Expected Shortfall.**
+I built a **Python and DuckDB** pipeline to test volatility forecasts and validate one-day Value at Risk (VaR) and Expected Shortfall (ES) models. It uses European equity, FX, rates, and stress data from 2007–2025 with explicit information cut-offs.
 
-**Start here:** [two-page case study](output/pdf/EuroStress_Case_Study.pdf) |
-[offline control demonstration](reports/demo/README.md) |
-[numerical reference checks](reports/numerical_validation/report.md) |
-[exploratory tail-model comparison](reports/tail_extension/report.md).
+[**Read the two-page case study**](output/pdf/EuroStress_Case_Study.pdf) · [Run the offline data checks](reports/demo/README.md) · [View the presentation](reports/EuroStress_Market_Risk_Portfolio_Deck.pdf)
 
-This AI-assisted independent educational project combines financial-data controls with
-quantitative model validation. It is not professional banking experience or a production
-trading-book system. The original weekly evaluation and market-risk results are preserved.
+| Test | Result |
+|---|---|
+| **312 weekly forecasts** | EWMA had the lowest average forecast loss (QLIKE **0.5530**). The hidden Markov models did not establish an improvement. |
+| **1,510 daily risk forecasts** | The four original VaR models recorded **26–39 breaches** at the 99% level versus **15.1 expected**. Each failed the unconditional coverage test at 5%. |
+| **Exploratory tail model** | Monthly Student t GARCH recorded **25 breaches versus 37** for its matched fixed Gaussian comparator. Coverage was still rejected (`p = 0.019`). This comparison uses its own estimation window. |
+| **Four data quality scenarios** | The offline demo catches duplicate observations, missing values, stale data, and inconsistent units. It records the corrections and then reruns the controls. |
 
-EuroStress is an end-to-end quantitative risk project built on European equity, foreign-exchange, yield-curve, sovereign-fragmentation and ECB stress data from 2007 to 2025. It first tests whether latent regimes improve next-week variance forecasts, then uses those regimes to examine whether conventional daily VaR and Expected Shortfall models fail differently across market states.
+![Observed 99% VaR breaches by risk model and market regime](reports/figures/risk_validation_regimes.png)
 
-Fixed-lambda EWMA produced the lowest weekly forecast loss. In the original market-risk
-extension, every model exceeded its intended 99% VaR exception rate. GARCH adapted faster
-during the COVID shock and did not show significant first-order exception clustering,
-but still failed unconditional coverage.
-
-The later exploratory extension separates distribution choice from parameter updating.
-Monthly Student t GARCH produced 25 breaches versus 37 for its matched fixed Gaussian
-comparator, with lower mean quantile loss; correct coverage was still rejected (p=0.019).
-This comparator uses a different estimation window from the original GARCH baseline.
-
-![EuroStress portfolio cover](reports/figures/portfolio_cover.png)
-
-**Portfolio presentation:** [view the 14-slide PDF](reports/EuroStress_Market_Risk_Portfolio_Deck.pdf) or [download the editable PowerPoint](reports/EuroStress_Market_Risk_Portfolio_Deck.pptx).
-
-## Result in one minute
-
-- **Market-risk validation:** four one-day models were tested across 1,510 returns from 2020–2025 using historical simulation, rolling Gaussian, EWMA and GARCH(1,1) volatility.
-- **VaR coverage:** 99% VaR produced 26–39 exceptions versus 15.1 expected; every model failed correct unconditional coverage at the 5% level.
-- **Exception dynamics:** GARCH was the only model whose 99% exceptions did not show significant first-order clustering (`p = 0.794`), although its exception count remained too high.
-- **Expected Shortfall:** realised losses on 97.5% VaR exception days exceeded forecast ES for every model; severity ratios ranged from 1.13 to 1.43.
-- **Forecasting:** EWMA achieved the lowest mean QLIKE, 0.5530, across 312 locked-test weeks.
-- **Regime models:** no HMM established an improvement over EWMA.
-- **Monitoring:** the PCA high-risk-state probability had a Spearman correlation of 0.746 with ECB New CISS.
-
-![Risk-model coverage across regimes](reports/figures/risk_validation_regimes.png)
-
-![Locked-test QLIKE ranking](reports/figures/locked_test_qlike.png)
+For the detailed results, see the [weekly forecast study](reports/final_project_report.md), [daily risk validation](reports/risk_validation_report.md), and [numerical reference checks](reports/numerical_validation/report.md).
 
 ## Research questions
 
