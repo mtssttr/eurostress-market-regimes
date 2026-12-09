@@ -118,22 +118,12 @@ the existing weekly state is contemporaneous and can react after an abrupt daily
 The complete extension is reported in
 [`risk_validation_report.md`](risk_validation_report.md).
 
-## Appropriate project claim
+## Conclusion
 
 EuroStress demonstrates a reproducible, leakage-controlled comparison of European market-regime
 models against strong volatility baselines. The correct conclusion is not that an HMM predicts
 crises. It is that simple EWMA remained difficult to beat, seed instability materially affected
 cross-asset HMMs, and latent regimes aligned more convincingly with contemporaneous systemic
 stress than with next-week risk outcomes.
-
-A concise CV description could be:
-
-> Built a point-in-time European cross-asset risk monitor on 2007–2025 equity, FX, yield-curve,
-> fragmentation and ECB stress data; evaluated GMM/HMM/PCA-ensemble models with chronological
-> validation, seed-stability controls, a sealed six-year test and block-bootstrap QLIKE. Found
-> EWMA remained the strongest variance forecast, while filtered regime stress correlated 0.75
-> with ECB New CISS. Extended the project with GARCH, historical, Gaussian and EWMA one-day VaR/ES
-> validation across 1,510 returns; all 99% models under-covered losses, while GARCH removed
-> significant first-order exception clustering.
 
 The project supports no trading-profitability or causal-policy claim.
