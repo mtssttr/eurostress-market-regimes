@@ -1,10 +1,6 @@
-# Risk-validation technical defense
+# Market-risk methodology
 
-Use this document to prepare for a 20–30 minute technical interview. The objective is not to
-memorise every number; it is to understand the information set, equations, test hypotheses and
-limits well enough to reconstruct the argument.
-
-## The study in one sentence
+## Scope
 
 EuroStress compares four conventional one-day tail-risk models on 1,510 EURO STOXX 50 returns
 from 2020–2025, formally tests their VaR exception sequences, and describes how failures differ
@@ -18,7 +14,6 @@ the previous trading day. Historical and Gaussian windows exclude `r_t`. EWMA an
 31 December 2019. A daily forecast receives the most recent weekly regime probability available at
 its forecast origin, not at its realised-return date.
 
-This timing rule is the first thing to explain if asked about leakage.
 
 ## Model equations
 
@@ -97,7 +92,7 @@ mean realised loss on VaR-exception days / mean forecast ES on those days
 A ratio above one indicates underestimated exception severity. This is deliberately called a
 diagnostic, not a formal standalone ES backtest. A defensible next step is a joint VaR/ES test.
 
-## Numbers worth knowing
+## Results
 
 | Model | 99% exceptions | Rate | Kupiec p | Independence p | 97.5% ES severity ratio |
 |---|---:|---:|---:|---:|---:|
@@ -106,8 +101,8 @@ diagnostic, not a formal standalone ES backtest. A defensible next step is a joi
 | EWMA Gaussian | 39 | 2.58% | <0.001 | 0.019 | 1.29 |
 | GARCH(1,1) Gaussian | 34 | 2.25% | <0.001 | 0.794 | 1.19 |
 
-The target was 15.1 exceptions. Do not say GARCH “passed.” It passed only the independence test;
-it failed coverage because 34 exceptions are too many.
+The target was 15.1 exceptions. Independence was not rejected for GARCH, but coverage was
+rejected. Non-rejection of independence does not establish that exceptions are independent.
 
 ## Interpretation of the regime result
 
@@ -118,7 +113,7 @@ can label a sudden shock only after it has occurred, while a volatility model ma
 raised its forecast following the first large return. The result motivates timing-aware conditional
 diagnostics rather than a causal story.
 
-## Likely interview challenges
+## Modelling choices
 
 ### Why use log returns?
 
@@ -138,17 +133,17 @@ The 99% VaR supports familiar exception backtests. The Basel market-risk framewo
 one-tailed ES, so the ES diagnostic is reported at that level. They answer different questions:
 VaR is a threshold; ES concerns average loss beyond a tail threshold.
 
-### Why did Gaussian GARCH still under-cover?
+### Distribution choice and parameter updating
 
-GARCH addresses time-varying conditional variance, not necessarily heavy-tailed innovations,
-asymmetry or jumps. Its independence result suggests that volatility clustering was handled better,
-while the excessive total count points to distributional tail misspecification.
+GARCH models time-varying conditional variance. Gaussian innovations may still underestimate
+tail frequency. The coverage and independence tests alone do not identify the cause of
+misspecification.
 
-### Why not Student-t or EVT immediately?
-
-The extension was intentionally contained. Student-t GARCH is the cleanest next benchmark. EVT
-requires threshold selection, stability diagnostics and enough tail observations; adding it without
-those checks would create another fragile layer rather than strengthen the project.
+The later [exploratory comparison](../reports/tail_extension/report.md) separates Gaussian
+and Student t innovations from fixed and monthly parameter refitting. Monthly Student t
+GARCH recorded 25 breaches against 37 for its matched fixed Gaussian comparator, but
+correct coverage was still rejected (p = 0.019). This comparison uses a different estimation
+window from the original Gaussian GARCH result of 34 breaches.
 
 ### Are the named stress windows pre-specified?
 
@@ -159,9 +154,9 @@ claims come from the complete exception sequence, not from choosing favorable ep
 
 No. It is a one-index, one-day validation exercise. It does not implement a trading-book portfolio,
 10-day horizons, liquidity-horizon scaling, stressed calibration, modellability tests or P&L
-attribution. Those limitations should be stated before an interviewer has to point them out.
+attribution. These features are outside the scope of this study.
 
-## References to defend the methodology
+## References
 
 - Bollerslev (1986): GARCH model and stationarity structure.
 - Kupiec (1995): unconditional VaR coverage testing.
@@ -169,7 +164,7 @@ attribution. Those limitations should be stated before an interviewer has to poi
 - McNeil and Frey (2000): conditional volatility, tail risk, VaR and ES.
 - Basel Framework MAR33: 97.5% one-tailed ES in the internal-models market-risk framework.
 
-## Final defensible claim
+## Conclusion
 
 The extension does not show that one model solved market risk. It shows that volatility dynamics and
 tail calibration are separate validation problems: GARCH improved the timing of exceptions, but no
